@@ -85,6 +85,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 
 /* ---------- page ---------- */
 .page{flex:1;padding:20px 24px 22px;display:flex;flex-direction:column;gap:13px;overflow-y:auto}
+.page>*{flex:0 0 auto}
 .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .eb{font-family:'IBM Plex Mono',monospace;font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-3);display:flex;align-items:center;gap:6px;line-height:1}
@@ -110,10 +111,10 @@ h1{font-family:Fraunces,serif;font-size:31px;line-height:1.06;letter-spacing:-.0
 
 /* ---------- layout ---------- */
 .g{display:grid;gap:13px}
-.row{display:flex;gap:13px;min-height:0;flex:0 0 auto}
+.row{display:flex;gap:13px;flex:0 0 auto;align-items:flex-start}
 .col{display:flex;flex-direction:column;gap:13px;min-height:0}
 .f1{flex:1;min-width:0}
-.side-col{width:344px;flex:0 0 344px;display:flex;flex-direction:column;gap:13px;align-self:stretch}
+.side-col{width:344px;flex:0 0 344px;display:flex;flex-direction:column;gap:13px;align-self:flex-start}
 
 /* ---------- panels ---------- */
 .pn{border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;
@@ -122,7 +123,7 @@ h1{font-family:Fraunces,serif;font-size:31px;line-height:1.06;letter-spacing:-.0
   padding:0 13px;border-bottom:1px solid var(--line-2);gap:10px}
 .pn-h .eb{font-size:8.6px}
 .pn-c{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.pn-b{flex:1;min-height:0;display:flex;flex-direction:column}
+.pn-b{flex:1;display:flex;flex-direction:column}
 .pn-t{font-size:12.5px;font-weight:500}
 .lnk{color:var(--blue);font-weight:500;font-size:11px;display:inline-flex;align-items:center;gap:3px;
   cursor:pointer;background:none;border:0;padding:0}
