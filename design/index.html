@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paramam Client OS — product design</title>
+<meta name="description" content="A 26-screen product design for a read-only client operating system: Okara's product grammar expressed in Paramam's brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--ink-2:#3D3D3A;--ink-3:#76756E;--ink-4:#9A998F;--blue:#075BEB;--paper:#F8F5EF;
+--line:#E7E5DE;--line-2:#F1EFE9;--tint:#EEF3FE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter Tight',-apple-system,sans-serif;color:var(--ink);background:#fff;
+-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.55}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);padding:26px 0}
+.brandline{display:flex;align-items:center;gap:9px}
+.brandline img{height:17px;filter:invert(1)}
+.brandline .w{font-family:Fraunces,serif;font-size:17px;letter-spacing:-.03em}
+.brandline .os{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.11em;color:var(--ink-4);
+border:1px solid var(--line);border-radius:3px;padding:2px 4px;margin-left:4px}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.eb{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.eb i{width:5px;height:5px;background:var(--blue);display:block}
+h1{font-family:Fraunces,serif;font-size:56px;line-height:1.03;letter-spacing:-.035em;font-weight:500;
+margin:14px 0 16px;max-width:18ch}
+.lead{font-size:16px;color:var(--ink-2);max-width:62ch}
+.meta{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.meta div{font-size:12px;color:var(--ink-3)}
+.meta b{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;
+color:var(--ink-4);text-transform:uppercase;margin-bottom:3px;font-weight:400}
+.grp{padding:44px 0 8px}
+.grp-h{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:22px}
+.grp-h h2{font-family:Fraunces,serif;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.grp-h p{font-size:12.5px;color:var(--ink-3)}
+.grp-h .n{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-4);letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;
+transition:border-color .18s,transform .18s}
+.card:hover{border-color:#CFDEFA;transform:translateY(-2px)}
+.card .chrome{height:22px;background:#FCFBF9;border-bottom:1px solid var(--line-2);display:flex;
+align-items:center;gap:4px;padding:0 8px}
+.card .chrome i{width:5px;height:5px;border-radius:50%;background:#E2DFD6;display:block}
+.card .ph{aspect-ratio:1440/1000;overflow:hidden;background:#FAFAF8;border-bottom:1px solid var(--line-2)}
+.card.small .ph{aspect-ratio:390/844;background:#F3F1EC;display:flex;justify-content:center;padding-top:14px}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.card.small .ph img{width:auto;height:100%;object-fit:contain;object-position:top center;border-radius:6px 6px 0 0;
+border:1px solid var(--line);border-bottom:0}
+.card .cap{padding:12px 14px;display:flex;align-items:baseline;gap:9px}
+.card .cap b{font-size:13.5px;font-weight:500}
+.card .cap span{font-size:11.5px;color:var(--ink-4)}
+.card .cap .go{margin-left:auto;color:var(--blue);font-size:11px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:34px 0 60px;color:var(--ink-3);font-size:12.5px}
+footer b{color:var(--ink);font-weight:500}
+.note{background:var(--paper);border-radius:8px;padding:14px 16px;margin-top:28px;font-size:12.5px;
+color:var(--ink-2);max-width:78ch}
+.note b{font-weight:500;color:var(--ink)}
+</style></head><body>
+<header><div class="wrap"><div class="brandline"><img src="assets/paramam-mark.png" alt="">
+<span class="w">paramam</span><span class="os">CLIENT OS</span></div></div></header>
+<div class="wrap">
+  <div class="hero">
+    <div class="eb"><i></i>Product design · 26 screens</div>
+    <h1>The client sees everything. Paramam executes.</h1>
+    <p class="lead">A complete design for a read-only client operating system. Okara's product grammar —
+    hairline rows, mono eyebrows, numbered agent rosters — rebuilt in Paramam's brand: white ground,
+    ink, one electric blue. Every screen is clickable; the sidebar navigates the whole product.</p>
+    <div class="meta">
+      <div><b>Screens</b>26 · desktop + mobile</div>
+      <div><b>Design system</b>3 frames</div>
+      <div><b>Data</b>illustrative · demo client "Northvine"</div>
+      <div><b>Start here</b><a href="screens/overview.html" style="color:var(--blue)">Overview →</a></div>
+    </div>
+    <div class="note"><b>Read the sites, not just the pictures.</b> Every screen is a standalone HTML file with working
+    navigation. Open <a href="screens/overview.html" style="color:var(--blue)">Overview</a> and use the left sidebar.</div>
+  </div>
+  <section class="grp"><div class="grp-h"><h2>01 · Core experience</h2><p>The three screens the client lives in.</p>
+<span class="n">03 SCREENS</span></div><div class="grid"><a class="card" href="screens/overview.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/overview.png" alt="Overview" loading="lazy"></div>
+  <div class="cap"><b>Overview</b><span>Growth command centre</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/paramam-ai.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/paramam-ai.png" alt="Paramam AI" loading="lazy"></div>
+  <div class="cap"><b>Paramam AI</b><span>Conversational access</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/market-intelligence.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/market-intelligence.png" alt="Market intelligence" loading="lazy"></div>
+  <div class="cap"><b>Market intelligence</b><span>Six competitors, measured</span><span class="go">Open →</span></div>
+</a></div></section><section class="grp"><div class="grp-h"><h2>02 · Campaigns & channels</h2><p>One portfolio view, then a screen per channel.</p>
+<span class="n">08 SCREENS</span></div><div class="grid"><a class="card" href="screens/campaigns.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/campaigns.png" alt="Campaigns" loading="lazy"></div>
+  <div class="cap"><b>Campaigns</b><span>Portfolio, spend and funnel</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/google-ads.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/google-ads.png" alt="Google Ads" loading="lazy"></div>
+  <div class="cap"><b>Google Ads</b><span>Paid search</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/meta-ads.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/meta-ads.png" alt="Meta Ads" loading="lazy"></div>
+  <div class="cap"><b>Meta Ads</b><span>Paid social</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/linkedin.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/linkedin.png" alt="LinkedIn" loading="lazy"></div>
+  <div class="cap"><b>LinkedIn</b><span>ABM and organic</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/x.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/x.png" alt="X" loading="lazy"></div>
+  <div class="cap"><b>X</b><span>Owned audience</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/instagram-facebook.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/instagram-facebook.png" alt="Instagram & Facebook" loading="lazy"></div>
+  <div class="cap"><b>Instagram & Facebook</b><span>Organic social</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/tiktok-youtube.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/tiktok-youtube.png" alt="TikTok & YouTube" loading="lazy"></div>
+  <div class="cap"><b>TikTok & YouTube</b><span>Video</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/reddit.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/reddit.png" alt="Reddit" loading="lazy"></div>
+  <div class="cap"><b>Reddit</b><span>Community</span><span class="go">Open →</span></div>
+</a></div></section><section class="grp"><div class="grp-h"><h2>03 · Organic, content & revenue</h2><p>Search, content production, how deals actually started, and the site.</p>
+<span class="n">04 SCREENS</span></div><div class="grid"><a class="card" href="screens/seo-geo.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/seo-geo.png" alt="SEO & GEO" loading="lazy"></div>
+  <div class="cap"><b>SEO & GEO</b><span>Organic and AI search</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/content-studio.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/content-studio.png" alt="Content studio" loading="lazy"></div>
+  <div class="cap"><b>Content studio</b><span>Production board</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/revenue.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/revenue.png" alt="Revenue" loading="lazy"></div>
+  <div class="cap"><b>Revenue</b><span>Attribution and deals</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/website.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/website.png" alt="Website" loading="lazy"></div>
+  <div class="cap"><b>Website</b><span>Performance and ship log</span><span class="go">Open →</span></div>
+</a></div></section><section class="grp"><div class="grp-h"><h2>04 · Operations</h2><p>What the agents are doing, what was reported, what is connected, what you asked for.</p>
+<span class="n">05 SCREENS</span></div><div class="grid"><a class="card" href="screens/agents.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/agents.png" alt="Agents" loading="lazy"></div>
+  <div class="cap"><b>Agents</b><span>The roster</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/reports.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/reports.png" alt="Reports" loading="lazy"></div>
+  <div class="cap"><b>Reports</b><span>Monthly review</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/integrations.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/integrations.png" alt="Integrations" loading="lazy"></div>
+  <div class="cap"><b>Integrations</b><span>Connected infrastructure</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/requests.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/requests.png" alt="Requests" loading="lazy"></div>
+  <div class="cap"><b>Requests</b><span>Ask and approve</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/notifications.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/notifications.png" alt="Notifications" loading="lazy"></div>
+  <div class="cap"><b>Notifications</b><span>Signal, not noise</span><span class="go">Open →</span></div>
+</a></div></section><section class="grp"><div class="grp-h"><h2>05 · System</h2><p>The contract behind every screen.</p>
+<span class="n">03 SCREENS</span></div><div class="grid"><a class="card" href="screens/design-system.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/design-system.png" alt="Design system" loading="lazy"></div>
+  <div class="cap"><b>Design system</b><span>Tokens and rules</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/components.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/components.png" alt="Component library" loading="lazy"></div>
+  <div class="cap"><b>Component library</b><span>What screens are made of</span><span class="go">Open →</span></div>
+</a><a class="card" href="screens/permissions.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/permissions.png" alt="Permission model" loading="lazy"></div>
+  <div class="cap"><b>Permission model</b><span>Who can execute</span><span class="go">Open →</span></div>
+</a></div></section><section class="grp"><div class="grp-h"><h2>06 · Mobile</h2><p>The same account, read-only, in a pocket.</p>
+<span class="n">03 SCREENS</span></div><div class="grid"><a class="card small" href="screens/mobile-overview.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/mobile-overview.png" alt="Overview · mobile" loading="lazy"></div>
+  <div class="cap"><b>Overview · mobile</b><span>390 × 844</span><span class="go">Open →</span></div>
+</a><a class="card small" href="screens/mobile-paramam-ai.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/mobile-paramam-ai.png" alt="Paramam AI · mobile" loading="lazy"></div>
+  <div class="cap"><b>Paramam AI · mobile</b><span>390 × 844</span><span class="go">Open →</span></div>
+</a><a class="card small" href="screens/mobile-requests.html">
+  <div class="chrome"><i></i><i></i><i></i></div>
+  <div class="ph"><img src="shots/mobile-requests.png" alt="Requests · mobile" loading="lazy"></div>
+  <div class="cap"><b>Requests · mobile</b><span>390 × 844</span><span class="go">Open →</span></div>
+</a></div></section>
+</div>
+<footer><div class="wrap">
+<p><b>Paramam Client OS.</b> A product design study. Client, metrics and people in the demo data are fictional —
+"Northvine" does not exist and no number here describes a real result.</p>
+<p style="margin-top:8px">Structure and interaction pattern are adapted from <b>Okara</b> (okara.ai) as a design reference.
+No Okara brand assets, copy, logos or code are included. Typefaces: Fraunces, Inter Tight, IBM Plex Mono.
+Icons: Lucide. Brand marks: Simple Icons.</p>
+</div></footer>
+</body></html>

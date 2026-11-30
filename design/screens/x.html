@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--ink-2:#3D3D3A;--ink-3:#76756E;--ink-4:#9A998F;--blue:#075BEB;--blue-deep:#043FB0;
+--blue-tint:#EEF3FE;--paper:#F8F5EF;--line:#E7E5DE;--line-2:#F1EFE9;--sand:#C9BCA4;
+--good:#0F7B4F;--watch:#B26B00;--risk:#B42318}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter Tight',-apple-system,sans-serif;font-size:13.5px;line-height:1.5;color:var(--ink);
+background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.ic{flex:0 0 auto;display:block}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* sidebar */
+.sb{width:238px;flex:0 0 238px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#fff}
+.brand{height:60px;flex:0 0 60px;display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid var(--line)}
+.brand img{height:17px;filter:invert(1);opacity:.92}
+.brand .word{font-family:'Fraunces',serif;font-size:16px;letter-spacing:-.03em;margin-top:-1px}
+.brand .os{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.11em;color:var(--ink-4);
+border:1px solid var(--line);border-radius:3px;padding:2px 4px;margin-left:auto}
+.ws{margin:11px 11px 6px;border:1px solid var(--line);border-radius:9px;padding:8px 9px;display:flex;align-items:center;gap:8px;background:#fff}
+.ws .av{width:26px;height:26px;border-radius:6px;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:500}
+.wsm{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}
+.wsm b{font-size:12.5px;font-weight:500}
+.wsm span{font-size:10px;color:var(--ink-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws>.ic{color:var(--ink-4)}
+.nav{flex:1;padding:0 10px;overflow:hidden}
+.grp{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.12em;color:var(--ink-4);
+text-transform:uppercase;padding:12px 8px 5px}
+.nv{display:flex;align-items:center;gap:9px;height:31px;padding:0 8px;border-radius:6px;font-size:12.5px;
+color:var(--ink-2);position:relative}
+.nv .ic,.nv .ni{color:var(--ink-3);opacity:.95}
+.nv.on{background:var(--blue-tint);color:var(--blue);font-weight:500}
+.nv.on .ic,.nv.on .ni{color:var(--blue)}
+.nv.on:before{content:'';position:absolute;left:-10px;top:5px;bottom:5px;width:2px;background:var(--blue)}
+.sb-foot{border-top:1px solid var(--line);padding:10px 11px 11px;display:flex;flex-direction:column;gap:9px}
+.ro-chip{display:flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:8.5px;
+letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:var(--paper);
+border-radius:4px;padding:4px 7px;align-self:flex-start}
+.op{display:flex;align-items:center;gap:8px}
+.op .av{width:28px;height:28px;border-radius:50%;background:var(--paper);border:1px solid var(--line);
+display:grid;place-items:center;font-size:10px;font-weight:500;color:var(--ink-2)}
+.opm{flex:1;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.opm b{font-size:11.5px;font-weight:500}
+.opm span{font-size:10px;color:var(--ink-4)}
+.op>.ic{color:var(--ink-4)}
+
+/* main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:#fff}
+.tb{height:56px;flex:0 0 56px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+justify-content:space-between;padding:0 24px;background:#fff}
+.crumb{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-4)}
+.crumb b{color:var(--ink);font-weight:500}
+.crumb .ic{color:#C9C6BC}
+.tb-r{display:flex;align-items:center;gap:8px}
+.tb-i{display:flex;align-items:center;gap:6px;height:29px;padding:0 9px;border:1px solid var(--line);
+border-radius:6px;font-size:11.5px;color:var(--ink-2);position:relative}
+.tb-i .ic{color:var(--ink-3)}
+.tb-i.srch{width:150px;color:var(--ink-4);background:#FCFBF9}
+.tb-i.srch kbd{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-4);
+border:1px solid var(--line);border-radius:3px;padding:1px 3px;background:#fff}
+.tb-i.ic-only{width:29px;padding:0;justify-content:center}
+.dot{position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--blue);border:1px solid #fff}
+.ava{width:29px;height:29px;border-radius:50%;background:var(--ink);color:#fff;font-size:10.5px;
+font-weight:500;display:grid;place-items:center;letter-spacing:.02em}
+
+.page{flex:1;padding:20px 24px 22px;display:flex;flex-direction:column;gap:13px;min-height:0;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.eb{font-family:'IBM Plex Mono',monospace;font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--ink-3);display:flex;align-items:center;gap:6px;line-height:1}
+.eb i{width:5px;height:5px;background:var(--blue);display:block;flex:0 0 5px}
+h1{font-family:'Fraunces',serif;font-size:31px;line-height:1.06;letter-spacing:-.025em;font-weight:500;margin:8px 0 5px}
+.ph p{font-size:12.5px;color:var(--ink-3);max-width:74ch}
+.ph-r{display:flex;gap:7px;align-items:center;padding-bottom:3px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 11px;border-radius:6px;
+font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink-2);white-space:nowrap}
+.btn .ic{color:var(--ink-3)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri .ic{color:#fff}
+.btn.ghost{border-color:transparent;background:transparent}
+.ro{display:flex;align-items:center;gap:7px;background:var(--blue-tint);border-radius:6px;padding:7px 11px;
+font-size:11.5px;color:#274b9b}
+.ro .ic{color:var(--blue)}
+.ro .lnk{margin-left:auto;color:var(--blue);display:flex;align-items:center;gap:3px;font-size:11px;font-weight:500}
+
+.g{display:grid;gap:13px;min-height:0}
+.g12{grid-template-columns:repeat(12,1fr)}
+.c1{grid-column:span 1}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.c9{grid-column:span 9}.c10{grid-column:span 10}.c11{grid-column:span 11}.c12{grid-column:span 12}
+.row{display:flex;gap:13px;min-height:0}
+.col{display:flex;flex-direction:column;gap:13px;min-height:0}
+.f1{flex:1;min-width:0}
+
+/* panel */
+.pn{border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;
+min-height:0;overflow:hidden}
+.pn-h{height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:space-between;
+padding:0 13px;border-bottom:1px solid var(--line-2);gap:10px}
+.pn-h .eb{font-size:8.6px}
+.pn-c{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pn-b{flex:1;min-height:0;display:flex;flex-direction:column}
+.pad{padding:13px 14px}
+.pn-t{font-size:12.5px;font-weight:500;letter-spacing:-.005em}
+
+/* metrics */
+.mrow{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mt{padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line-2);position:relative}
+.mt:first-child{border-left:0}
+.ml{font-size:8.4px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)}
+.mv{font-size:25px;font-weight:500;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:2px}
+.mu{font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+.mf{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--ink-4);padding-right:56px}
+.dl{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;padding:1px 4px;border-radius:3px}
+.dl.up{color:var(--good);background:#EDF6F1}
+.dl.dn{color:var(--risk);background:#FBEEEC}
+.spk{position:absolute;right:11px;bottom:11px}
+.mf{padding-right:56px}
+.tb2 td.ch, .tb2 .ch{white-space:nowrap}
+
+/* charts */
+.cha{display:block;width:100%}
+.bars{display:flex;align-items:flex-end;gap:8px;padding:6px 4px 0}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-3)}
+.bf{width:66%;border-radius:3px 3px 0 0;min-height:3px}
+.bl{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-4);white-space:nowrap}
+.funnel{display:flex;flex-direction:column;gap:9px;padding:2px 0}
+.fst{display:grid;grid-template-columns:88px 1fr 52px 34px;align-items:center;gap:9px}
+.fl{font-size:11px;color:var(--ink-2)}
+.fb{height:16px;background:var(--paper);border-radius:3px;overflow:hidden}
+.ff{height:100%;background:var(--blue);border-radius:3px}
+.fv{font-family:'IBM Plex Mono',monospace;font-size:11px;text-align:right;font-variant-numeric:tabular-nums}
+.fp{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-4);text-align:right}
+
+/* tables */
+.tb2{width:100%;border-collapse:collapse;font-size:12px}
+.tb2 th{font-family:'IBM Plex Mono',monospace;font-size:8.4px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--ink-4);font-weight:400;text-align:left;padding:7px 12px;background:#FCFBF9;
+border-bottom:1px solid var(--line);white-space:nowrap}
+.tb2 td{padding:8px 12px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:middle}
+.tb2 tr:last-child td{border-bottom:0}
+.tb2 .r{text-align:right;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace;font-size:11.5px}
+.tb2 .n{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.tb2 .b{color:var(--ink);font-weight:500}
+.tb2 tr.hl td{background:#F7F9FE}
+.tb2 .ch{display:flex;align-items:center;gap:7px}
+.tb2 .ch .bm,.tb2 .ch .ic{color:var(--ink-3)}
+
+/* misc */
+.bd{font-size:10px;padding:2px 6px;border-radius:4px;background:var(--paper);color:var(--ink-2);
+font-family:'IBM Plex Mono',monospace;letter-spacing:.02em;white-space:nowrap;display:inline-block}
+.bd.good{background:#EDF6F1;color:var(--good)}
+.bd.watch{background:#FBF3E6;color:var(--watch)}
+.bd.risk{background:#FBEEEC;color:var(--risk)}
+.bd.blue{background:var(--blue-tint);color:var(--blue)}
+.lnk{color:var(--blue);font-weight:500;font-size:11px;display:inline-flex;align-items:center;gap:3px}
+.hr{height:1px;background:var(--line-2);margin:0}
+.hlist{display:flex;flex-direction:column}
+.hrow{display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid var(--line-2);font-size:12px}
+.hrow:last-child{border-bottom:0}
+.hrow .num{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink-4);width:14px}
+.hrow .ic,.hrow .bm{color:var(--ink-3)}
+.hrow .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .m{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-4);white-space:nowrap}
+.hrow.sel{background:#F7F9FE}
+.hrow .chev{color:#C9C6BC}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chp{display:inline-flex;align-items:center;gap:5px;height:25px;padding:0 8px;border:1px solid var(--line);
+border-radius:6px;font-size:11px;color:var(--ink-2);background:#fff}
+.chp.on{background:var(--blue-tint);border-color:#CFDEFA;color:var(--blue)}
+.kv{display:flex;justify-content:space-between;font-size:11.5px;padding:6px 0;border-bottom:1px solid var(--line-2)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--ink-3)}
+.kv b{font-weight:500;font-variant-numeric:tabular-nums}
+.small{font-size:10.5px;color:var(--ink-3);line-height:1.45}
+.tiny{font-size:9.5px;color:var(--ink-4);font-family:'IBM Plex Mono',monospace}
+.mixbar{display:flex;gap:2px;border-radius:2px;overflow:hidden;margin:0 0 8px}
+.mixbar>div{height:100%}
+.mixleg{display:flex;flex-wrap:nowrap;gap:9px;overflow:hidden}
+.mxl{font-size:9.3px;color:var(--ink-3);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.mxl i{width:6px;height:6px;display:block;border-radius:1px}
+.mxl b{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-2);font-weight:400}
+.avatar-sm{width:20px;height:20px;border-radius:50%;background:var(--paper);border:1px solid var(--line);
+display:grid;place-items:center;font-size:8.5px;color:var(--ink-2);flex:0 0 auto}
+</style></head><body>
+<div class="app"><aside class="sb">
+  <div class="brand"><img src="../assets/paramam-mark.png" alt="Paramam"><span class="word">paramam</span><span class="os">CLIENT&nbsp;OS</span></div>
+  <div class="ws"><div class="av">N</div><div class="wsm"><b>Northvine</b><span>Growth · since Mar 2026</span></div><svg class="ic" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></div>
+  <nav class="nav"><div class="grp">Overview</div><a class="nv" href="overview.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path fill="none" stroke="currentColor" d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></svg><span>Overview</span></a><a class="nv" href="paramam-ai.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle fill="none" stroke="currentColor" cx="4" cy="20" r="2"/></g></svg><span>Paramam AI</span></a><div class="grp">Intelligence</div><a class="nv" href="market-intelligence.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62a10 10 0 1 0 19.02-1.27"/><path fill="none" stroke="currentColor" d="M16.24 7.76a6 6 0 1 0-8.01 8.91M12 18h.01m5.98-6.34a6 6 0 0 1-2.22 5.01"/><circle fill="none" stroke="currentColor" cx="12" cy="12" r="2"/><path fill="none" stroke="currentColor" d="m13.41 10.59l5.66-5.66"/></g></svg><span>Market intelligence</span></a><div class="grp">Growth</div><a class="nv" href="campaigns.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path fill="none" stroke="currentColor" d="M6 14a12 12 0 0 0 2.4 7.2a2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14M8 6v8"/></g></svg><span>Campaigns</span></a><a class="nv" href="google-ads.html"><svg class="ni" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" fill="currentColor" d="M4 22.93a4 4 0 1 1 0-8a4 4 0 0 1 0 8m19.464-6.001l-8-13.857a4 4 0 0 0-6.93 4l8.001 13.857a4.001 4.001 0 0 0 6.93-4M7.514 4.844l-5.95 10.304A4.5 4.5 0 0 1 4 14.43c2.56-.008 4.625 2.158 4.494 4.715l3.217-5.573l-3.61-6.25a4.46 4.46 0 0 1-.587-2.478"/></svg><span>Google Ads</span></a><a class="nv" href="meta-ads.html"><svg class="ni" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" fill="currentColor" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a7 7 0 0 0 .265.86a5.3 5.3 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927c1.497 0 2.633-.671 3.965-2.444c.76-1.012 1.144-1.626 2.663-4.32l.756-1.339l.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314c1.046.987 1.992 1.22 3.06 1.22c1.075 0 1.876-.355 2.455-.843a3.7 3.7 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745c0-2.72-.681-5.357-2.084-7.45c-1.282-1.912-2.957-2.93-4.716-2.93c-1.047 0-2.088.467-3.053 1.308c-.652.57-1.257 1.29-1.82 2.05c-.69-.875-1.335-1.547-1.958-2.056c-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999c1.132 1.748 1.647 4.195 1.647 6.4c0 1.548-.368 2.9-1.839 2.9c-.58 0-1.027-.23-1.664-1.004c-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a45 45 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327c1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446c.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338c-1.191 1.649-1.81 1.817-2.486 1.817c-.524 0-1.038-.237-1.383-.794c-.263-.426-.464-1.13-.464-2.046c0-2.221.63-4.535 1.66-6.088c.454-.687.964-1.226 1.533-1.533a2.26 2.26 0 0 1 1.088-.285"/></svg><span>Meta Ads</span></a><a class="nv" href="linkedin.html"><svg class="ni" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg><span>LinkedIn</span></a><a class="nv on" href="x.html"><svg class="ni" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#111111" fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg><span>X</span></a><a class="nv" href="instagram-facebook.html"><svg class="ni" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4405F" fill="currentColor" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg><span>Instagram & Facebook</span></a><a class="nv" href="tiktok-youtube.html"><svg class="ni" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" fill="currentColor" d="M23.498 6.186a3.02 3.02 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.02 3.02 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.02 3.02 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.02 3.02 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814M9.545 15.568V8.432L15.818 12z"/></svg><span>TikTok & YouTube</span></a><a class="nv" href="reddit.html"><svg class="ni" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF4500" fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286A.72.72 0 0 0 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0m4.388 3.199a1.999 1.999 0 1 1-1.947 2.46v.002a2.37 2.37 0 0 0-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363a2.802 2.802 0 1 1 2.908 4.753c-.088 3.256-3.637 5.876-7.997 5.876c-4.361 0-7.905-2.617-7.998-5.87a2.8 2.8 0 0 1 1.189-5.34c.645 0 1.239.218 1.712.585c1.275-.79 2.881-1.291 4.64-1.365v-.01a3.23 3.23 0 0 1 2.88-3.207a2 2 0 0 1 1.959-1.595m-8.085 8.376c-.784 0-1.459.78-1.506 1.797s.64 1.429 1.426 1.429s1.371-.369 1.418-1.385s-.553-1.841-1.338-1.841m7.406 0c-.786 0-1.385.824-1.338 1.841s.634 1.385 1.418 1.385c.785 0 1.473-.413 1.426-1.429c-.046-1.017-.721-1.797-1.506-1.797m-3.703 4.013c-.974 0-1.907.048-2.77.135a.222.222 0 0 0-.183.305a3.2 3.2 0 0 0 2.953 1.964a3.2 3.2 0 0 0 2.953-1.964a.222.222 0 0 0-.184-.305a28 28 0 0 0-2.769-.135"/></svg><span>Reddit</span></a><a class="nv" href="seo-geo.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="m21 21l-4.34-4.34"/><circle fill="none" stroke="currentColor" cx="11" cy="11" r="8"/></g></svg><span>SEO & GEO</span></a><a class="nv" href="content-studio.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="m18 13l-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path fill="none" stroke="currentColor" d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704zM3 3l6.586 6.586"/><circle fill="none" stroke="currentColor" cx="11" cy="11" r="2"/></g></svg><span>Content studio</span></a><a class="nv" href="revenue.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle fill="none" stroke="currentColor" cx="12" cy="12" r="10"/><path fill="none" stroke="currentColor" d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8m4 2V6"/></g></svg><span>Revenue</span></a><a class="nv" href="website.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle fill="none" stroke="currentColor" cx="12" cy="12" r="10"/><path fill="none" stroke="currentColor" d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></g></svg><span>Website</span></a><div class="grp">Operations</div><a class="nv" href="agents.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M12 8V4H8"/><path fill="none" stroke="currentColor" d="M6.0 8.0H18.0A2.0 2.0 0 0 1 20.0 10.0V18.0A2.0 2.0 0 0 1 18.0 20.0H6.0A2.0 2.0 0 0 1 4.0 18.0V10.0A2.0 2.0 0 0 1 6.0 8.0Z"/><path fill="none" stroke="currentColor" d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></g></svg><span>Agents</span></a><a class="nv" href="reports.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path fill="none" stroke="currentColor" d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></g></svg><span>Reports</span></a><a class="nv" href="integrations.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg><span>Integrations</span></a><a class="nv" href="requests.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M9.0 2.0H15.0A1.0 1.0 0 0 1 16.0 3.0V5.0A1.0 1.0 0 0 1 15.0 6.0H9.0A1.0 1.0 0 0 1 8.0 5.0V3.0A1.0 1.0 0 0 1 9.0 2.0Z"/><path fill="none" stroke="currentColor" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path fill="none" stroke="currentColor" d="m9 14l2 2l4-4"/></g></svg><span>Requests</span></a><a class="nv" href="notifications.html"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.268 21a2 2 0 0 0 3.464 0m-10.47-5.674A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>Notifications</span></a></nav>
+  <div class="sb-foot">
+    <div class="ro-chip"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M5.0 11.0H19.0A2.0 2.0 0 0 1 21.0 13.0V20.0A2.0 2.0 0 0 1 19.0 22.0H5.0A2.0 2.0 0 0 1 3.0 20.0V13.0A2.0 2.0 0 0 1 5.0 11.0Z"/><path fill="none" stroke="currentColor" d="M7 11V7a5 5 0 0 1 10 0v4"/></g></svg><span>Read-only access</span></div>
+    <div class="op"><div class="av">PR</div><div class="opm"><b>Priya Raman</b><span>Founder &amp; CEO</span></div><svg class="ic" width="14" height="14" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle fill="none" stroke="currentColor" cx="12" cy="12" r="3"/></g></svg></div>
+  </div>
+</aside><main class="main"><header class="tb">
+  <div class="crumb mono"><span>Northvine</span><svg class="ic" width="11" height="11" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></svg><b>X</b></div>
+  <div class="tb-r">
+    <div class="tb-i"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M8 2v3m8-3v3"/><path fill="none" stroke="currentColor" d="M5.0 3.0H19.0A2.0 2.0 0 0 1 21.0 5.0V19.0A2.0 2.0 0 0 1 19.0 21.0H5.0A2.0 2.0 0 0 1 3.0 19.0V5.0A2.0 2.0 0 0 1 5.0 3.0Z"/><path fill="none" stroke="currentColor" d="M3 9h18"/></g></svg><span>Last 30 days</span><svg class="ic" width="12" height="12" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg></div>
+    <div class="tb-i srch"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="m21 21l-4.34-4.34"/><circle fill="none" stroke="currentColor" cx="11" cy="11" r="8"/></g></svg><span>Search</span><kbd>&#8984;K</kbd></div>
+    <div class="tb-i ic-only"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.268 21a2 2 0 0 0 3.464 0m-10.47-5.674A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><i class="dot"></i></div>
+    <div class="ava">PR</div>
+  </div>
+</header>
+<div class="page"><div class="ph">
+  <div class="ph-l">
+    <div class="eb"><i></i>08 — Owned audience</div>
+    <h1>Two threads did the work.</h1>
+    <p>Priya's account, operated by Paramam: threads, replies and the queue of everything waiting on a human.</p>
+  </div>
+  <div class="ph-r"><a class="btn sec" href="#" ><svg class="ic" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path fill="none" stroke="currentColor" d="m7 10l5 5l5-5"/></g></svg>Export</a><a class="btn pri" href="paramam-ai.html" ><svg class="ic" width="13" height="13" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle fill="none" stroke="currentColor" cx="4" cy="20" r="2"/></g></svg>Ask Paramam</a></div>
+</div><div class="ro"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path fill="none" stroke="currentColor" d="M5.0 11.0H19.0A2.0 2.0 0 0 1 21.0 13.0V20.0A2.0 2.0 0 0 1 19.0 22.0H5.0A2.0 2.0 0 0 1 3.0 20.0V13.0A2.0 2.0 0 0 1 5.0 11.0Z"/><path fill="none" stroke="currentColor" d="M7 11V7a5 5 0 0 1 10 0v4"/></g></svg><span>Read-only view — you can inspect everything and request changes. Paramam operators execute.</span><a class="lnk" href="#">How this works <svg class="ic" width="11" height="11" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a></div><div class="mrow"><div class="mt ">
+  <div class="ml mono">Impressions</div>
+  <div class="mv">1.24<span class="mu">M</span></div>
+  <div class="mf"><span class="dl up">+18.6%</span><span class="mn">12 weeks</span></div>
+  <svg class="spk" width="62" height="22" viewBox="0 0 62 22"><path d="M3.00 19.00C3.85 18.48 6.39 16.20 8.09 15.90C9.79 15.60 11.48 17.71 13.18 17.19C14.88 16.68 16.58 13.88 18.27 12.81C19.97 11.73 21.67 10.83 23.36 10.74C25.06 10.66 26.76 12.63 28.45 12.29C30.15 11.95 31.85 9.67 33.55 8.68C35.24 7.69 36.94 6.53 38.64 6.35C40.33 6.18 42.03 7.95 43.73 7.65C45.42 7.34 47.12 5.32 48.82 4.55C50.52 3.77 52.21 2.83 53.91 3.00C55.61 3.17 58.15 5.15 59.00 5.58L59.00 21.00L3 21.00Z" fill="#075BEB" opacity=".07" stroke="none"/><path d="M3.00 19.00C3.85 18.48 6.39 16.20 8.09 15.90C9.79 15.60 11.48 17.71 13.18 17.19C14.88 16.68 16.58 13.88 18.27 12.81C19.97 11.73 21.67 10.83 23.36 10.74C25.06 10.66 26.76 12.63 28.45 12.29C30.15 11.95 31.85 9.67 33.55 8.68C35.24 7.69 36.94 6.53 38.64 6.35C40.33 6.18 42.03 7.95 43.73 7.65C45.42 7.34 47.12 5.32 48.82 4.55C50.52 3.77 52.21 2.83 53.91 3.00C55.61 3.17 58.15 5.15 59.00 5.58" fill="none" stroke="#075BEB" stroke-width="1.6" stroke-linecap="round"/><circle cx="59.00" cy="5.58" r="2.2" fill="#075BEB"/></svg>
+</div>
+<div class="mt ">
+  <div class="ml mono">Profile visits</div>
+  <div class="mv">4,180<span class="mu"></span></div>
+  <div class="mf"><span class="dl up">+31.2%</span><span class="mn">from 2 posts</span></div>
+  <svg class="spk" width="62" height="22" viewBox="0 0 62 22"><path d="M3.00 19.00C3.85 18.62 6.39 17.33 8.09 16.69C9.79 16.05 11.48 15.79 13.18 15.15C14.88 14.51 16.58 13.49 18.27 12.85C19.97 12.21 21.67 11.95 23.36 11.31C25.06 10.67 26.76 9.64 28.45 9.00C30.15 8.36 31.85 7.97 33.55 7.46C35.24 6.95 36.94 6.37 38.64 5.92C40.33 5.47 42.03 5.05 43.73 4.77C45.42 4.49 47.12 4.42 48.82 4.23C50.52 4.04 52.21 3.82 53.91 3.62C55.61 3.41 58.15 3.10 59.00 3.00L59.00 21.00L3 21.00Z" fill="#075BEB" opacity=".07" stroke="none"/><path d="M3.00 19.00C3.85 18.62 6.39 17.33 8.09 16.69C9.79 16.05 11.48 15.79 13.18 15.15C14.88 14.51 16.58 13.49 18.27 12.85C19.97 12.21 21.67 11.95 23.36 11.31C25.06 10.67 26.76 9.64 28.45 9.00C30.15 8.36 31.85 7.97 33.55 7.46C35.24 6.95 36.94 6.37 38.64 5.92C40.33 5.47 42.03 5.05 43.73 4.77C45.42 4.49 47.12 4.42 48.82 4.23C50.52 4.04 52.21 3.82 53.91 3.62C55.61 3.41 58.15 3.10 59.00 3.00" fill="none" stroke="#075BEB" stroke-width="1.6" stroke-linecap="round"/><circle cx="59.00" cy="3.00" r="2.2" fill="#075BEB"/></svg>
+</div>
+<div class="mt ">
+  <div class="ml mono">Inbound DMs</div>
+  <div class="mv">62<span class="mu"></span></div>
+  <div class="mf"><span class="dl up">+14</span><span class="mn">11 booked calls</span></div>
+  <svg class="spk" width="62" height="22" viewBox="0 0 62 22"><path d="M3.00 19.00C3.85 18.47 6.39 16.33 8.09 15.80C9.79 15.27 11.48 16.33 13.18 15.80C14.88 15.27 16.58 13.13 18.27 12.60C19.97 12.07 21.67 13.13 23.36 12.60C25.06 12.07 26.76 9.93 28.45 9.40C30.15 8.87 31.85 8.87 33.55 9.40C35.24 9.93 36.94 12.60 38.64 12.60C40.33 12.60 42.03 10.47 43.73 9.40C45.42 8.33 47.12 6.73 48.82 6.20C50.52 5.67 52.21 6.73 53.91 6.20C55.61 5.67 58.15 3.53 59.00 3.00L59.00 21.00L3 21.00Z" fill="#075BEB" opacity=".07" stroke="none"/><path d="M3.00 19.00C3.85 18.47 6.39 16.33 8.09 15.80C9.79 15.27 11.48 16.33 13.18 15.80C14.88 15.27 16.58 13.13 18.27 12.60C19.97 12.07 21.67 13.13 23.36 12.60C25.06 12.07 26.76 9.93 28.45 9.40C30.15 8.87 31.85 8.87 33.55 9.40C35.24 9.93 36.94 12.60 38.64 12.60C40.33 12.60 42.03 10.47 43.73 9.40C45.42 8.33 47.12 6.73 48.82 6.20C50.52 5.67 52.21 6.73 53.91 6.20C55.61 5.67 58.15 3.53 59.00 3.00" fill="none" stroke="#075BEB" stroke-width="1.6" stroke-linecap="round"/><circle cx="59.00" cy="3.00" r="2.2" fill="#075BEB"/></svg>
+</div>
+<div class="mt ">
+  <div class="ml mono">Followers</div>
+  <div class="mv">18,420<span class="mu"></span></div>
+  <div class="mf"><span class="dl up">+840</span><span class="mn">94% ICP-fit</span></div>
+  <svg class="spk" width="62" height="22" viewBox="0 0 62 22"><path d="M3.00 19.00C3.85 18.77 6.39 18.19 8.09 17.61C9.79 17.03 11.48 16.22 13.18 15.52C14.88 14.83 16.58 14.01 18.27 13.43C19.97 12.86 21.67 12.62 23.36 12.04C25.06 11.46 26.76 10.54 28.45 9.96C30.15 9.38 31.85 9.14 33.55 8.57C35.24 7.99 36.94 6.94 38.64 6.48C40.33 6.01 42.03 6.13 43.73 5.78C45.42 5.43 47.12 4.74 48.82 4.39C50.52 4.04 52.21 3.93 53.91 3.70C55.61 3.46 58.15 3.12 59.00 3.00L59.00 21.00L3 21.00Z" fill="#075BEB" opacity=".07" stroke="none"/><path d="M3.00 19.00C3.85 18.77 6.39 18.19 8.09 17.61C9.79 17.03 11.48 16.22 13.18 15.52C14.88 14.83 16.58 14.01 18.27 13.43C19.97 12.86 21.67 12.62 23.36 12.04C25.06 11.46 26.76 10.54 28.45 9.96C30.15 9.38 31.85 9.14 33.55 8.57C35.24 7.99 36.94 6.94 38.64 6.48C40.33 6.01 42.03 6.13 43.73 5.78C45.42 5.43 47.12 4.74 48.82 4.39C50.52 4.04 52.21 3.93 53.91 3.70C55.61 3.46 58.15 3.12 59.00 3.00" fill="none" stroke="#075BEB" stroke-width="1.6" stroke-linecap="round"/><circle cx="59.00" cy="3.00" r="2.2" fill="#075BEB"/></svg>
+</div>
+<div class="mt ">
+  <div class="ml mono">Reply rate</div>
+  <div class="mv">3.8<span class="mu">%</span></div>
+  <div class="mf"><span class="dl up">+0.9pt</span><span class="mn">12 week average</span></div>
+  <svg class="spk" width="62" height="22" viewBox="0 0 62 22"><path d="M3.00 19.00C3.85 18.81 6.39 18.24 8.09 17.86C9.79 17.48 11.48 17.29 13.18 16.71C14.88 16.14 16.58 15.00 18.27 14.43C19.97 13.86 21.67 13.67 23.36 13.29C25.06 12.90 26.76 12.52 28.45 12.14C30.15 11.76 31.85 11.57 33.55 11.00C35.24 10.43 36.94 9.29 38.64 8.71C40.33 8.14 42.03 7.95 43.73 7.57C45.42 7.19 47.12 7.00 48.82 6.43C50.52 5.86 52.21 4.71 53.91 4.14C55.61 3.57 58.15 3.19 59.00 3.00L59.00 21.00L3 21.00Z" fill="#075BEB" opacity=".07" stroke="none"/><path d="M3.00 19.00C3.85 18.81 6.39 18.24 8.09 17.86C9.79 17.48 11.48 17.29 13.18 16.71C14.88 16.14 16.58 15.00 18.27 14.43C19.97 13.86 21.67 13.67 23.36 13.29C25.06 12.90 26.76 12.52 28.45 12.14C30.15 11.76 31.85 11.57 33.55 11.00C35.24 10.43 36.94 9.29 38.64 8.71C40.33 8.14 42.03 7.95 43.73 7.57C45.42 7.19 47.12 7.00 48.82 6.43C50.52 5.86 52.21 4.71 53.91 4.14C55.61 3.57 58.15 3.19 59.00 3.00" fill="none" stroke="#075BEB" stroke-width="1.6" stroke-linecap="round"/><circle cx="59.00" cy="3.00" r="2.2" fill="#075BEB"/></svg>
+</div></div>
+<div class="row" style="flex:0 0 246px"><section class="pn " style=""><div class="pn-h"><div class="eb"><i></i>Impressions · 12 weeks&nbsp;</div><div class="pn-c"><a class="lnk">Post log <svg class="ic" width="10" height="10" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a></div></div><div class="pn-b" style="padding:0"><div style="padding:12px 14px 0">
+  <div class="mv" style="font-size:21px">1.24M <span style="font-size:12px;color:var(--ink-3)">impressions</span></div>
+  <div class="mf" style="margin-top:1px;padding-right:0"><span class="dl up">+18.6%</span><span class="mn">two threads produced 54% of it</span></div>
+</div>
+<div style="padding:4px 6px 0"><svg class="cha" width="600" height="142" viewBox="0 0 600 142"><path d="M38 12.0H594" stroke="#EFEDE6" stroke-width="1"/><text x="31" y="15.2" text-anchor="end" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">150K</text><path d="M38 39.5H594" stroke="#EFEDE6" stroke-width="1"/><text x="31" y="42.7" text-anchor="end" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">113K</text><path d="M38 67.0H594" stroke="#EFEDE6" stroke-width="1"/><text x="31" y="70.2" text-anchor="end" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">75K</text><path d="M38 94.5H594" stroke="#EFEDE6" stroke-width="1"/><text x="31" y="97.7" text-anchor="end" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">38K</text><path d="M38 122.0H594" stroke="#EFEDE6" stroke-width="1"/><text x="31" y="125.2" text-anchor="end" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">0K</text><path d="M38.00 69.23C46.42 67.76 71.70 61.29 88.55 60.43C105.39 59.58 122.24 65.56 139.09 64.10C155.94 62.63 172.79 54.69 189.64 51.64C206.48 48.58 223.33 46.02 240.18 45.77C257.03 45.53 273.88 51.15 290.73 50.17C307.58 49.19 324.42 42.72 341.27 39.91C358.12 37.10 374.97 33.80 391.82 33.31C408.67 32.83 425.52 37.83 442.36 36.98C459.21 36.12 476.06 30.38 492.91 28.18C509.76 25.98 526.61 23.30 543.45 23.79C560.30 24.27 585.58 29.89 594.00 31.12L594.0 122L38.0 122Z" fill="#075BEB" opacity=".06"/><path d="M38.00 69.23C46.42 67.76 71.70 61.29 88.55 60.43C105.39 59.58 122.24 65.56 139.09 64.10C155.94 62.63 172.79 54.69 189.64 51.64C206.48 48.58 223.33 46.02 240.18 45.77C257.03 45.53 273.88 51.15 290.73 50.17C307.58 49.19 324.42 42.72 341.27 39.91C358.12 37.10 374.97 33.80 391.82 33.31C408.67 32.83 425.52 37.83 442.36 36.98C459.21 36.12 476.06 30.38 492.91 28.18C509.76 25.98 526.61 23.30 543.45 23.79C560.30 24.27 585.58 29.89 594.00 31.12" fill="none" stroke="#075BEB" stroke-width="2" stroke-linejoin="round"/><circle cx="594.0" cy="31.1" r="3.4" fill="#fff" stroke="#075BEB" stroke-width="2"/><text x="38.0" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W1</text><text x="88.5" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W2</text><text x="139.1" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W3</text><text x="189.6" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W4</text><text x="240.2" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W5</text><text x="290.7" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W6</text><text x="341.3" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W7</text><text x="391.8" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W8</text><text x="442.4" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W9</text><text x="492.9" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W10</text><text x="543.5" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W11</text><text x="594.0" y="137" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace" fill="#9A998F">W12</text></svg></div></div></section><div style="width:344px;flex:0 0 344px;display:flex;flex-direction:column"><section class="pn " style=""><div class="pn-h"><div class="eb"><i></i>What Paramam changed&nbsp;</div><div class="pn-c"><span class="tiny">7 DAYS</span></div></div><div class="pn-b" style="padding:0"><div class="hlist"><div class="hrow" style="align-items:flex-start;padding:8px 13px">
+  <span class="num" style="padding-top:2px">01</span>
+  <div style="flex:1;min-width:0">
+    <div style="font-size:11.5px;line-height:1.35">Scheduled 4 posts for the audit-season thread</div>
+    <div class="tiny" style="font-size:8.5px;margin-top:2px">Today 07:00</div>
+  </div></div><div class="hrow" style="align-items:flex-start;padding:8px 13px">
+  <span class="num" style="padding-top:2px">02</span>
+  <div style="flex:1;min-width:0">
+    <div style="font-size:11.5px;line-height:1.35">Pulled one post — pricing claim needed legal review</div>
+    <div class="tiny" style="font-size:8.5px;margin-top:2px">Yesterday 16:20</div>
+  </div></div><div class="hrow" style="align-items:flex-start;padding:8px 13px">
+  <span class="num" style="padding-top:2px">03</span>
+  <div style="flex:1;min-width:0">
+    <div style="font-size:11.5px;line-height:1.35">Queued 9 replies to ICP-fit threads</div>
+    <div class="tiny" style="font-size:8.5px;margin-top:2px">Yesterday 11:05</div>
+  </div></div></div></div></section></div></div>
+<div class="row f1"><section class="pn " style=""><div class="pn-h"><div class="eb"><i></i>Posts · 30 days&nbsp;</div><div class="pn-c"><a class="lnk"><svg class="ic" width="11" height="11" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg> Format</a></div></div><div class="pn-b" style="padding:0"><table class="tb2 "><colgroup><col style=width:42%><col style=width:10%><col style=width:14%><col style=width:12%><col style=width:11%><col style=width:11%></colgroup><thead><tr><th class="">Post</th><th class="">Format</th><th class="">Impressions</th><th class="">Eng. rate</th><th class="">Clicks</th><th class="">Followers</th></tr></thead><tbody><tr class=""><td class=""><span class="b">“The 6 controls auditors actually sample”</span></td><td class="r">Thread</td><td class="r">418K</td><td class="r">3.1%</td><td class="r">1,284</td><td class="r">+312</td></tr><tr class=""><td class=""><span class="b">“Your SOC 2 took 9 months. Ours took 19 days.”</span></td><td class="r">Post</td><td class="r">256K</td><td class="r">4.2%</td><td class="r">2,140</td><td class="r">+268</td></tr><tr class=""><td class=""><span class="b">Vanta pricing teardown</span></td><td class="r">Thread</td><td class="r">184K</td><td class="r">2.8%</td><td class="r">864</td><td class="r">+104</td></tr><tr class=""><td class=""><span class="b">Hiring a compliance lead? read this</span></td><td class="r">Post</td><td class="r">96K</td><td class="r">1.9%</td><td class="r">412</td><td class="r">+38</td></tr><tr class=""><td class=""><span class="b">“Audit season starts in 9 weeks”</span></td><td class="r">Post</td><td class="r">88K</td><td class="r">2.2%</td><td class="r">380</td><td class="r">+46</td></tr><tr class=""><td class=""><span class="b">Poll · biggest audit blocker</span></td><td class="r">Post</td><td class="r">74K</td><td class="r">5.4%</td><td class="r">210</td><td class="r">+64</td></tr><tr class="hl"><td class=""><span class="b">Customer story · Plaid</span></td><td class="r">Draft</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class=""><span class="bd watch">In review</span></td></tr></tbody></table><div style="margin-top:auto;padding:8px 13px;border-top:1px solid var(--line);background:#FCFBF9" class="small">Median reply time <b style="color:var(--ink);font-weight:500">41 min</b>. Posts published between 07:00–08:30 IST outperform the rest by 2.4×.</div></div></section><div style="width:344px;flex:0 0 344px;display:flex;flex-direction:column"><section class="pn " style=""><div class="pn-h"><div class="eb"><i></i>Reply queue&nbsp;</div><div class="pn-c"><span class="tiny">9 DRAFTS</span></div></div><div class="pn-b" style="padding:0"><div class="hlist">
+  <div class="hrow" style="align-items:flex-start;padding:9px 13px">
+    <div style="flex:1;min-width:0"><div style="font-size:11.5px">@dan_secops · “what actually passes an audit in 2026?”</div>
+    <div class="small" style="margin-top:3px;font-size:10.5px">Drafted reply · 2 sentences, no pitch, links the checklist</div>
+    <div style="display:flex;gap:12px;margin-top:5px"><a class="lnk" style="font-size:10px">Preview</a><a class="lnk" style="font-size:10px;color:var(--ink-3)">Ask Paramam</a></div></div>
+    <span class="bd watch">Awaiting</span></div>
+  <div class="hrow" style="align-items:flex-start;padding:9px 13px">
+    <div style="flex:1;min-width:0"><div style="font-size:11.5px">@grc_weekly · “Sprinto vs Vanta vs Northvine”</div>
+    <div class="small" style="margin-top:3px;font-size:10.5px">Drafted reply · discloses Northvine employment</div>
+    <div style="display:flex;gap:12px;margin-top:5px"><a class="lnk" style="font-size:10px">Preview</a></div></div>
+    <span class="bd watch">Awaiting</span></div>
+</div>
+<div style="margin-top:auto;padding:9px 13px;border-top:1px solid var(--line-2);background:var(--blue-tint)">
+  <span class="small" style="color:#274B9B">Replies are drafted by Paramam and posted by your operator. Nothing goes out under your name without a review.</span></div></div></section></div></div></div></main></div></body></html>
